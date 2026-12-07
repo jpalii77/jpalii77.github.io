@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ali Baha Erkal · işler, testler ve ölçümler</title>
+<meta name="claude:search" content="Kişisel portfolyo sitesi: Saker, Kestly ve Defter adlı üç yazılım ürününün test sayıları, denetim turları ve ölçümleri. Koyu mor zeminde, imleci izleyen krom bir kürenin etrafından akan noktalı çizgilerden oluşan etkileşimli arka plan. Her ürünün kendi sayfası, zaman çizelgesi ve tabloları var.">
+<meta name="description" content="Saker, Kestly ve Defter: geçirdikleri testler, denetim turları ve ölçümler tek yerde.">
+<meta name="theme-color" content="#07060c">
+<link rel="icon" href="ikon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="ortak.css">
+<link rel="stylesheet" href="sayfa.css">
+</head>
+<body>
+<canvas id="akis" aria-hidden="true"></canvas>
+<header class="ust">
+  <a class="ad" href="index.html">Ali Baha Erkal</a>
+  <span class="ritim" data-ritim></span>
+  <nav aria-label="Ürünler"><a href="saker.html">Saker</a><a href="kestly.html">Kestly</a><a href="defter.html">Defter</a></nav>
+</header>
+
+<div class="sayfa">
+  <main class="ic">
+    <section class="giris perde">
+      <h1 data-kelime>Ali Baha Erkal</h1>
+      <p class="ozet giris-belir">Küçük işletmeler için yazılım kuruyorum ve durmadan geliştiriyorum. Her ürün yayına çıkmadan önce testten ve bağımsız denetimden geçiyor; burada hepsinin kaydı var.</p>
+      <div class="baglar giris-belir">
+        <a href="#isler">Ana işler</a>
+        <a href="https://github.com/jpalii77">GitHub: jpalii77</a>
+      </div>
+      <p class="ipucu giris-belir"><i></i>Fareyle ya da parmağınla topu yönlendir; dokununca hızlanır.</p>
+    </section>
+
+    <section class="bolum perde" id="isler">
+      <h2 data-belir>Üç ana iş, bütün testleriyle</h2>
+      <p class="aciklama" data-genel-ozet></p>
+      <div class="urunler" data-urunler></div>
+    </section>
+
+    <section class="bolum perde" id="yol">
+      <h2 data-belir>Yol: 24 Eylül'den bugüne</h2>
+      <p class="aciklama" data-belir>Üç ürün, tek yol. Kaydırdıkça top ilerliyor; her durak o gün yapılan bir test ya da denetim.</p>
+      <ol class="yol" data-yol></ol>
+    </section>
+
+    <section class="bolum perde">
+      <h2 data-belir>Nasıl test ediyoruz</h2>
+      <p class="aciklama">Kodu yazan ile denetleyen aynı değil. Her değişiklik önce otomatik testlerden, sonra başka bir yapay zekânın gözünden geçiyor.</p>
+      <div class="yontem" data-yontem></div>
+    </section>
+
+    <section class="bolum perde">
+      <h2 data-belir>Diğer işler</h2>
+      <div class="diger" data-belir>
+        <a href="https://github.com/jpalii77/proofline"><h3>Proofline</h3><p>Bir işletmenin internetteki izlerinden doğrulanmış profil çıkaran ajan. Her iddia yeniden çalıştırılabilir kanıt taşır. Açık kaynak.</p></a>
+        <a href="https://github.com/jpalii77/smb-site-design"><h3>smb-site-design</h3><p>Küçük işletme siteleri yapay zekâ yapımı gibi durmasın diye yazılmış ajan becerisi. Açık kaynak.</p></a>
+        <a href="https://github.com/jpalii77"><h3>Hepsi GitHub'da</h3><p>Açık projeler ve ürünlerin kısa listesi jpalii77 profilinde.</p></a>
+      </div>
+    </section>
+  </main>
+  <footer class="ic alt"><span>Ali Baha Erkal · küçük işletmeler için yazılım</span><a href="https://github.com/jpalii77">github.com/jpalii77</a></footer>
+</div>
+
+<script src="veri.js"></script>
+<script>
+(() => {
+  const V = window.VERI; if (!V) return;
+  const e = s => String(s).replace(/[&<>"]/g, k => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[k]));
+  document.querySelector('[data-urunler]').innerHTML = Object.entries(V.urunler).map(([k, u]) => `
+    <a class="urun" href="${k}.html" data-belir>
+      <div><h3>${e(u.ad)}</h3><p class="tanim">${e(u.kisa)}</p></div>
+      <div class="rakamlar">${u.ana.map(([s, t]) => `<div class="rakam"><b data-say>${e(s)}</b><span>${e(t)}</span></div>`).join('')}</div>
+      <span class="ok">Testleri gör</span>
+    </a>`).join('');
+  document.querySelector('[data-yontem]').innerHTML = V.yontem.map(([s, b, p]) => `<div data-belir><b data-say>${e(s)}</b><h3>${e(b)}</h3><p>${e(p)}</p></div>`).join('');
+  const adlar = { saker: 'Saker', kestly: 'Kestly', defter: 'Defter' };
+  document.querySelector('[data-yol]').innerHTML = V.yol.map(([t, k, m]) => `<li class="durak d-${k}"><time>${e(t)}</time><a href="${k}.html" class="etiket">${adlar[k]}</a><p>${e(m)}</p></li>`).join('') + '<li class="durak devam"><time>bugün</time><p>Yol devam ediyor.</p></li><li class="top-isaret" aria-hidden="true"></li>';
+  const go = document.querySelector('[data-genel-ozet]'); if (go && V.genelOzet) go.textContent = V.genelOzet;
+})();
+</script>
+<script src="hareket.js"></script>
+<script src="akis.js"></script>
+</body>
+</html>
